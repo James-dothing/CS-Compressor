@@ -2,18 +2,30 @@
 using Microsoft.Win32;
 using System.Windows;
 using System.IO;
+using System.ComponentModel;
 // using System.Drawing.Text;
 
 namespace CsCompressor
 {
     public partial class Startup : Window
     {
+        private bool closingForSomethingElse = false;
         VideoProcessingWindow p = new VideoProcessingWindow();
         public Startup()
         {
             FFmpegAPI.Init();
             _ = FFmpegAPI.CheckAllEncoders(p);
             InitializeComponent();
+        }
+        private void Window_Closing(object sender, CancelEventArgs e)
+        {
+            if (!closingForSomethingElse)
+            {
+                FFmpegAPI.AbortFFmpeg(); //
+                ProcessAPI.AbortCurrentAsyncProcess();
+                Application.Current.Shutdown();
+            }
+
         }
 
         private void SelectFile(object sender, RoutedEventArgs e)
@@ -39,6 +51,7 @@ namespace CsCompressor
             
             p.SetPath(path);
             
+            closingForSomethingElse = true;
             p.Show();
             this.Close();
         }

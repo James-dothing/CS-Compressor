@@ -20,6 +20,8 @@ namespace CsCompressor
         }
         private void Window_Closing(object sender, CancelEventArgs e)
         {
+            FFmpegAPI.AbortFFmpeg(); //
+            ProcessAPI.AbortCurrentAsyncProcess();
             Application.Current.Shutdown();
         }
         private string path = "";
@@ -28,10 +30,13 @@ namespace CsCompressor
             path = patharg;
             pathTB.Text = patharg;
         }
-        public void UpdateVideoEncoders(string[] finalList)
+        public async Task UpdateVideoEncoders(string[] finalList)
         {
             EncoderArray = finalList; //incase some weird thing happen
-            ReplaceOutput();
+            await Dispatcher.InvokeAsync(() =>
+            {
+                ReplaceOutput();
+            });
         }
         public void RateControlHandler()
         {

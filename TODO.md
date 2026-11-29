@@ -16,10 +16,11 @@
 # patch 1.0.1-alpha
 - [x] fix progress window bug
 - [x] edit csproj variable
-- [ ] FIX MEMORY LEAK AFTER CLOSING THE PROGRAM!!!!!! (this some how only happen on build idk why)
+- [x] FIX MEMORY LEAK AFTER CLOSING THE PROGRAM!!!!!! (this some how only happen on build idk why)
 
 # patch 1.1.0-alpha
 - [ ] edit csproj variable
+- [ ] fix potential memory leak at extractfile.cs
 - [ ] ffprobe on choosing input file for copy video audio and check for audio is even exist???
 - [ ] migrate from 7zip to gzip
 - [ ] make the whole thing disappear instead of disable it

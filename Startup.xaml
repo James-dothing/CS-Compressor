@@ -7,7 +7,8 @@
         Height="450"
         Width="800"
         WindowStartupLocation="CenterScreen"
-        Icon="frameworks/CSCompressor.ico">
+        Icon="frameworks/CSCompressor.ico"
+        Closing="Window_Closing">
 
         
     <Grid>

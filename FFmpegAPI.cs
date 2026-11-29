@@ -2,6 +2,7 @@
 using System.IO;
 using System.Diagnostics;
 using CsCompressor;
+using System.Windows;
 
 public class FFmpegAPI
 {
@@ -61,6 +62,7 @@ public class FFmpegAPI
             {
                 MessageBoxAPI.Error($"the process did not exit correctly\nthis can either be the program aborted or some issue with the program\n{err}", false);
             }
+            currentRunningAsyncProcess = null;
             return;
         } catch (Exception e)
         {
@@ -87,7 +89,7 @@ public class FFmpegAPI
         {MessageBoxAPI.Error("FFmpeg path is NULL");}
     }
 
-    private static bool TestEncoder(string encoder)
+    private static async Task<bool> TestEncoder(string encoder)
     {
         if (Enum.TryParse<FFmpegArg.supportedVideoEncoders>(encoder, out FFmpegArg.supportedVideoEncoders a))
         {
@@ -98,7 +100,7 @@ public class FFmpegAPI
             };
             string? argString = arg.ToString();
             if (argString==null) {return false;}
-            string[] p = ProcessAPI.Start(ffmpegPath!, argString);
+            string[] p = await ProcessAPI.StartAsync(ffmpegPath!, argString);
             if (p[1] == "0")
             {
                 availableVideoEncoders = [..availableVideoEncoders, encoder];
@@ -115,14 +117,10 @@ public class FFmpegAPI
     }
     async public static Task CheckAllEncoders(VideoProcessingWindow aa)
     {
-        await Task.Run(() =>
-        {
-            TestEncoder("h264_nvenc"); TestEncoder("hevc_nvenc"); TestEncoder("av1_nvenc");
-            TestEncoder("h264_amf"); TestEncoder("hevc_amf"); TestEncoder("av1_amf");
-            TestEncoder("h264_qsv"); TestEncoder("hevc_qsv"); TestEncoder("av1_qsv");
-        });
-
-        aa.UpdateVideoEncoders(availableVideoEncoders);
+        await TestEncoder("h264_nvenc"); await TestEncoder("hevc_nvenc"); await TestEncoder("av1_nvenc");
+        await TestEncoder("h264_amf"); await TestEncoder("hevc_amf"); await TestEncoder("av1_amf");
+        await TestEncoder("h264_qsv"); await TestEncoder("hevc_qsv"); await TestEncoder("av1_qsv");
+        await aa.UpdateVideoEncoders(availableVideoEncoders);
     }
 
     public static void Init()
