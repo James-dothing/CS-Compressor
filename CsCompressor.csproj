@@ -13,16 +13,24 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <ApplicationIcon>frameworks\CSCompressor.ico</ApplicationIcon>
-    <Version>1.0.1-alpha</Version>
+    <Version>1.0.2-alpha</Version>
     <Company>J-dothing</Company>
     <Copyright>J-dothing</Copyright>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
     <Resource Include="frameworks\CSCompressor.ico" />
     <EmbeddedResource Include="frameworks\7za.exe" />
     <EmbeddedResource Include="frameworks\ffmpeg.7z" />
     <EmbeddedResource Include="frameworks\ffprobe.7z" />
   </ItemGroup>
+<!-- 
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+    <Resource Include="frameworks\CSCompressor.ico" />
+    <EmbeddedResource Include="frameworks\7zzs" />
+    GET FFMPEG AND FFPROBE ON LINUX
+    <EmbeddedResource Include="frameworks\ffmpeg.7z" />
+    <EmbeddedResource Include="frameworks\ffprobe.7z" />
+  </ItemGroup> -->
 
 </Project>
