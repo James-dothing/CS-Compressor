@@ -20,13 +20,13 @@
 
 # patch 1.1.0-alpha
 - [ ] edit csproj variable
-- [x] fix potential memory leak at extractfile.cs
-- [ ] GET FFMPEG AND FFPROBE ON LINUX
+- [ ] fix potential memory leak at extractfile.cs
 - [ ] ffprobe on choosing input file for copy video audio and check for audio is even exist???
+- [ ] migrate from 7zip to gzip
 - [ ] make the whole thing disappear instead of disable it
 - [ ] in the trims tab make the user experience better
 - [ ] fix QOL getstringfromCB
-- [ ] add log for debug error
+- [ ] add log for debug error (critical)
 - [ ] add separate class for ffprobe API
 
 # 1.0.0 stable release goal

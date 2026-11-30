@@ -4,7 +4,6 @@ using System.Reflection;
 
 public class Extract
 {
-    public static bool ExtractingInProgress = false;
     public static string GetPath(String fileName, string realFileName="")
     {
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
@@ -22,7 +21,7 @@ public class Extract
                 _ = MessageBoxAPI.DebugAsync("Extracting... Please wait\n(this won't be taking this long again after this)");
             }
             Directory.CreateDirectory(frameworksDir);
-            ExtractingInProgress = true;
+
             Stream? resource = Assembly.GetExecutingAssembly()
             .GetManifestResourceStream("CsCompressor.frameworks."+fileName);
 
@@ -33,13 +32,11 @@ public class Extract
 
             file.Dispose();
             resource.Dispose(); //
-            ExtractingInProgress = false;
         }
 
         if (string.IsNullOrEmpty(realFileName)) {return filePath;} //if needed to be unzip then proceed the following code:
         if (File.Exists(realPath)) {return realPath;}
         
-        ExtractingInProgress = true;
         string[] result = ProcessAPI.Start(szPath,
             $"e \"{filePath}\" -y -o\"{frameworksDir}\"" // "%appdata%\CSCompressor\7za.exe" e "%appdata%\CSCompressor\ffmpeg.7z" -y -o"%appdata%\CSCompressor"
         );
@@ -47,7 +44,6 @@ public class Extract
         {
             MessageBoxAPI.Error($"Something went wrong! (exit code: {result[1]})\n{result[0]}\n{result[2]}");
         }
-        ExtractingInProgress = false;
 
         if (File.Exists(realPath)) {return realPath;}
 
