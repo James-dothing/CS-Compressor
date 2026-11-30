@@ -14,6 +14,7 @@ public class FFmpegAPI
     public static ProgressWindow? currentProgressWindow;
     public static async Task Start(string argument, bool noWindow, double dur)
     {
+        CheckFFmpeg();
         FFmpegAPI.AbortFFmpeg();
         try
         {
@@ -96,7 +97,7 @@ public class FFmpegAPI
             FFmpegArg arg = new FFmpegArg() 
             {
                 ffprobePath=ffprobePath, inputPath="testsrc=d=0.1", isTestFile=true, loggingMode="quiet",
-                videoEncoder=a, outputFormat=FFmpegArg.supportedOutputFormats.MKV, outputPath="NUL"
+                videoEncoder=a, outputFormat=FFmpegArg.supportedOutputFormats.MKV, outputPath=OperatingSystem.IsWindows() ? "NUL" : "/dev/null"
             };
             string? argString = arg.ToString();
             if (argString==null) {return false;}
@@ -117,6 +118,18 @@ public class FFmpegAPI
     }
     async public static Task CheckAllEncoders(VideoProcessingWindow aa)
     {
+        string[] result = await ProcessAPI.StartAsync(ffmpegPath!, "-version");
+        if (result[1] != "0")
+        {
+            File.Delete(ffmpegPath!);
+            MessageBoxAPI.Error("something went REALLY WRONG\nplease try relaunching the program");   
+        }
+        result = await ProcessAPI.StartAsync(ffprobePath!, "-version");
+        if (result[1] != "0")
+        {
+            File.Delete(ffprobePath!);
+            MessageBoxAPI.Error("something went REALLY WRONG\nplease try relaunching the program");   
+        }
         await TestEncoder("h264_nvenc"); await TestEncoder("hevc_nvenc"); await TestEncoder("av1_nvenc");
         await TestEncoder("h264_amf"); await TestEncoder("hevc_amf"); await TestEncoder("av1_amf");
         await TestEncoder("h264_qsv"); await TestEncoder("hevc_qsv"); await TestEncoder("av1_qsv");
