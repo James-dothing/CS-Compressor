@@ -21,7 +21,8 @@
 # patch 1.1.0-alpha
 - [ ] edit csproj variable
 - [ ] add est time
-- [ ] make it open on top
+- [ ] make the app open on top
+- [ ] add support for VAAPI
 - [ ] delete .7z file after extracting
 - [x] fix potential memory leak at extractfile.cs
 - [ ] ffprobe on choosing input file for copy video audio and check for audio is even exist???
