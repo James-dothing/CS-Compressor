@@ -35,6 +35,7 @@
 # 1.0.0 stable release goal
 - [ ] edit csproj variable
 - [ ] more user friendly
+- [ ] chapter thingy
 - [ ] remake the icon instead of just stealing them from ffmpeg
 - [ ] make audio sample rate CB
 - [ ] add choose audio track
