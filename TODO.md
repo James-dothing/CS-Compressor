@@ -20,6 +20,8 @@
 
 # patch 1.1.0-alpha
 - [ ] edit csproj variable
+- [ ] add est time
+- [ ] make it open on top
 - [x] fix potential memory leak at extractfile.cs
 - [ ] GET FFMPEG AND FFPROBE ON LINUX
 - [ ] ffprobe on choosing input file for copy video audio and check for audio is even exist???
