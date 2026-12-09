@@ -13,5 +13,8 @@ As a reminder! this is in an alpha version, so it's not very user friendy and ha
   - It compress better.
   - It has native window support.
   - The gzip window support is shit.
+- Oh and also as of Dec 9th 2026 i think i'm gonna take a break with CSCompressor for a bit,, feel a lil burnt out y'know,,..
+- I maybe continue this project once i finnish my next project for the stable v1.0.0 release version
+- you can read my todo list at `/TODO.md`
 - This project is made without AI/LLMs whatsoever.
 - Licensing under MIT, No warranty of any sort.
